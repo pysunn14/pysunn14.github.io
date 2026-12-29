@@ -143,9 +143,31 @@ const sectionComponents: Record<string, React.ReactNode> = {
       <HonorsSection />
     </BlurFade>
   ),
+  certifications: (
+    <section id="certifications" aria-labelledby="certifications-heading">
+      <div className="flex min-h-0 flex-col gap-y-6">
+        <BlurFade delay={BLUR_FADE_DELAY * 14}>
+          <h2 id="certifications-heading" className="text-xl font-bold">{DATA.sections.certifications.heading}</h2>
+        </BlurFade>
+        <ul className="flex flex-col gap-y-5">
+          {DATA.certifications.map((certification, index) => (
+            <li key={certification.title}>
+              <BlurFade delay={BLUR_FADE_DELAY * 15 + index * 0.05}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="font-semibold leading-snug">{certification.title}</h3>
+                  <time className="text-xs text-muted-foreground shrink-0">{certification.date}</time>
+                </div>
+                <p className="mt-1 text-sm text-muted-foreground">{certification.issuer}</p>
+              </BlurFade>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ),
   contact: (
     <section id="contact">
-      <BlurFade delay={BLUR_FADE_DELAY * 16}>
+      <BlurFade delay={BLUR_FADE_DELAY * 17}>
         <ContactSection />
       </BlurFade>
     </section>

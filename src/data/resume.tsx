@@ -28,8 +28,12 @@ export const DATA = {
       order: 8, enabled: true,
       heading: "Honors & Scholarships",
     },
-    contact: {
+    certifications: {
       order: 9, enabled: true,
+      heading: "Certifications & Assessments",
+    },
+    contact: {
+      order: 10, enabled: true,
       heading: "Contact",
     },
   },
@@ -189,6 +193,18 @@ export const DATA = {
       ],
       image: "",
       video: "",
+    },
+  ],
+  certifications: [
+    {
+      title: "SQL Developer (SQLD)",
+      issuer: "한국데이터산업진흥원",
+      date: "Dec 2026",
+    },
+    {
+      title: "TOPCIT Level 3",
+      issuer: "정보통신기획평가원",
+      date: "May 2026",
     },
   ],
   honors: [
