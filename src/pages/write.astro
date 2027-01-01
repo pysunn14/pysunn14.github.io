@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import BlogEditor from "@/components/BlogEditor";
+import PaperEditor from "@/components/PaperEditor";
 import { env } from "cloudflare:workers";
 import { verifyOwner } from "@/lib/github-auth.mjs";
 
@@ -8,8 +9,13 @@ const isLocal = import.meta.env.DEV && ["localhost", "127.0.0.1", "[::1]"].inclu
 const canWrite = isLocal || await verifyOwner(Astro.request, env);
 if (!canWrite) return Astro.redirect("/auth/github");
 Astro.response.headers.set("Cache-Control", "no-store");
+const paperTab = Astro.url.searchParams.get("tab") === "papers";
 ---
 
 <Layout title="Write" description="블로그 글쓰기" wide>
-  <BlogEditor client:only="react" remote={!isLocal} />
+  <nav aria-label="작성 메뉴" class="mb-8 flex items-center gap-5 border-b border-border text-sm">
+    <a class:list={["inline-flex min-h-11 items-center border-b-2 font-medium", !paperTab ? "border-foreground text-foreground" : "border-transparent text-muted-foreground"]} href="/write" aria-current={!paperTab ? "page" : undefined}>Blog</a>
+    <a class:list={["inline-flex min-h-11 items-center border-b-2 font-medium", paperTab ? "border-foreground text-foreground" : "border-transparent text-muted-foreground"]} href="/write?tab=papers" aria-current={paperTab ? "page" : undefined}>Papers</a>
+  </nav>
+  {paperTab ? <PaperEditor client:only="react" remote={!isLocal} /> : <BlogEditor client:only="react" remote={!isLocal} />}
 </Layout>

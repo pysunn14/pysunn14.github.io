@@ -48,3 +48,16 @@ test("rejects paths and impossible dates", async () => {
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+test("saves paper alongside blog with canonical identity and no overwrite", async () => {
+  const { savePaper } = await import("./local-blog-writer.mjs");
+  const directory = await mkdtemp(join(tmpdir(), "paper-writer-"));
+  try {
+    const draft = { sourceUrl: "https://arxiv.org/pdf/2602.06036v2", title: "DFlash", authors: "Jian Chen", topic: "Speculative Decoding" };
+    const result = await savePaper(directory, draft);
+    assert.equal(result.key, "arxiv-2602.06036");
+    const saved = JSON.parse(await readFile(join(directory, "arxiv-2602.06036.json"), "utf8"));
+    assert.equal(saved.sourceUrl, "https://arxiv.org/abs/2602.06036");
+    await assert.rejects(savePaper(directory, {...draft, sourceUrl: "https://arxiv.org/abs/2602.06036v3"}), {code:"EEXIST"});
+  } finally { await rm(directory, {recursive:true,force:true}); }
+});

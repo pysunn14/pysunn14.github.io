@@ -1,0 +1,11 @@
+{
+  "sourceUrl": "https://arxiv.org/abs/2602.06036",
+  "topic": "Speculative Decoding",
+  "venue": "ICML 2026",
+  "title": "DFlash: Block Diffusion for Flash Speculative Decoding",
+  "authors": "Jian Chen, Yesheng Liang, Zhijian Liu",
+  "publishedAt": "2026-02-05",
+  "paperUrl": "https://arxiv.org/abs/2602.06036",
+  "codeUrl": "https://github.com/z-lab/dflash",
+  "category": "ML Systems"
+}

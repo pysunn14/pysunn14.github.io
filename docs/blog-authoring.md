@@ -21,3 +21,16 @@ Each post has one frontmatter `category`: `Algorithm` or `Daily`. Unclassified p
 The blog's `All`, `Algorithm`, and `Daily` filters use `/blog?category=algorithm` and `/blog?category=daily`. Page links retain that filter; selecting a category starts at page one. The prerendered page sends all post metadata to the React island, which filters before pagination and follows query changes and browser Back/Forward. Article paths and giscus mappings do not depend on category.
 
 For development inspection, `node tools/agentctl.mjs categories` lists the categories. `list --search '?category=algorithm&page=2'` accepts an array of post metadata on stdin and returns the selected page as JSON. `source` accepts a new-post payload; `draft --today YYYY-MM-DD` accepts a saved draft. These commands use the application core and are excluded from browser and Worker bundles.
+
+## Paper reading list
+
+The owner's same `/write?tab=papers` screen offers paper lookup, editable preview, and explicit registration. The public `/papers` page renders one JSON record per paper under `src/content/papers`. Records have a broad category (ML Systems, Post-Training, Multimodal AI, Other) and a specific research topic. Both are suggested during lookup and editable before registering. Category filters are shareable URL query parameters. Existing papers were migrated without changing their displayed title, author line, venue, or links.
+
+- Supported inputs: arXiv IDs and abs/pdf/html URLs (including version suffixes), arXiv DOI aliases, and Crossref DOI identifiers/URLs.
+- Lookup calls arXiv Atom or Crossref JSON through fixed HTTPS endpoints, with bounded responses, a timeout, and no automatic redirects. Unknown domains are not fetched. No LLM or additional credentials are needed. The single-owner UI waits for a lookup to finish and enforces a three-second cooldown before the next lookup. Do not use it for bulk or concurrent arXiv requests; the provider requires one request every three seconds and a single connection (https://info.arxiv.org/help/api/tou.html).
+- Titles, authors, and dates are collected from the source. The topic, author-comment venue, and code URL are suggestions for review; missing optional data can stay empty. Abstract text is not republished.
+- Both production endpoints require the existing owner cookie, JSON, and same-origin requests. The local dev writer only permits same-origin loopback requests.
+- Paper files use a canonical arXiv ID or a hash of the normalized DOI. The GitHub create operation omits the existing SHA to reject attempts to overwrite the same paper. Versions and arXiv DOI aliases resolve to the same identity. A different publisher DOI and arXiv ID may still describe the same paper; cross-identifier matching is not automatic.
+- Registering a paper commits only that paper's JSON to main and triggers the existing deployment workflow. A successful save does not imply that the deployment has already completed. Local development writes a new file locally using the same validation.
+
+Official metadata docs: [arXiv API](https://info.arxiv.org/help/api/user-manual.html), [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/).

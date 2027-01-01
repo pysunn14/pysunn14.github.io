@@ -44,7 +44,10 @@ export default defineConfig({
     },
     plugins: [
       tailwindcss(),
-      localBlogWriter(fileURLToPath(new URL('./src/content/blog', import.meta.url))),
+      localBlogWriter(
+        fileURLToPath(new URL('./src/content/blog', import.meta.url)),
+        fileURLToPath(new URL('./src/content/papers', import.meta.url)),
+      ),
     ],
   },
 

@@ -1,0 +1,11 @@
+{
+  "sourceUrl": "https://arxiv.org/abs/2501.01005",
+  "topic": "Attention Kernels",
+  "venue": "MLSys 2025",
+  "title": "FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving",
+  "authors": "Zihao Ye et al.",
+  "publishedAt": "2025-01-02",
+  "paperUrl": "https://proceedings.mlsys.org/paper_files/paper/2025/hash/dbf02b21d77409a2db30e56866a8ab3a-Abstract-Conference.html",
+  "codeUrl": "https://github.com/flashinfer-ai/flashinfer",
+  "category": "ML Systems"
+}
