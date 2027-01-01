@@ -1,0 +1,12 @@
+{
+  "sourceUrl": "https://arxiv.org/abs/2601.20802",
+  "title": "Reinforcement Learning via Self-Distillation",
+  "authors": "Jonas Hübotter, Frederike Lübeck, Lejs Behric, Anton Baumann, Marco Bagatella, Daniel Marta, Ido Hakimi, Idan Shenfeld, Thomas Kleine Buening, Carlos Guestrin, Andreas Krause",
+  "topic": "Reinforcement Learning",
+  "category": "Post-Training",
+  "venue": "ICML 2026",
+  "publishedAt": "2026-01-28",
+  "paperUrl": "https://arxiv.org/abs/2601.20802",
+  "codeUrl": "",
+  "addedAt": "2027-01-01T07:46:30.865Z"
+}
